@@ -1,0 +1,6 @@
+{% assign words = include.post.content | strip_html | number_of_words %}
+<article class="card{% if include.lead %} lead{% endif %}">
+  <p class="meta"><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%-d %b %Y" }}</time> &middot; {{ words | divided_by: 220 | plus: 1 }} min read</p>
+  <h2><a href="{{ site.baseurl }}{{ include.post.url }}">{{ include.post.title }}</a></h2>
+  <p>{% if include.lead %}{{ include.post.excerpt | strip_html | truncatewords: 55 }}{% else %}{{ include.post.excerpt | strip_html | truncatewords: 24 }}{% endif %}</p>
+</article>

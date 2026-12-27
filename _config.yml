@@ -69,15 +69,18 @@ kramdown:
     # Use existing pygments syntax highlighting css
     css_class: 'highlight'
 
+# The main website, linked from the header. Leave empty until it is live.
+main_site: https://www.bittercoder.net
+
 # Set the Sass partials directory, as we're using @imports
 sass:
   style: :expanded # You might prefer to minify using :compressed
 
-paginate: 5
+paginate: 9
 paginate_path: "/posts/page:num"
 
 # Use the following plug-ins
-gems:
+plugins:
   - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem
   - jekyll-feed # Create an Atom feed using the official Jekyll feed gem
   - jekyll-paginate # Support pagination
