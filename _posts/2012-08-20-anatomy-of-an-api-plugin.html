@@ -98,7 +98,7 @@ public class ServiceManager : IServiceManager<br>
 <p>Nothing particular exciting here but it's something to consider if trying to support WebAPI in a pluggable application. Also notice the Reset() method which is necessary to support the end-to-end tests.</p>
 <h2>Mapping Installers</h2>
 <p>As well as controllers, we have classes which register any necessary functionality against the ViewModelMapper - we normally have one of these per resource type.</p>
-<p>Instances of the mapping installer are automatically registered into the IoC container, and implement an <a href="http://blog.bittercoder.com/?p=83488761">IStartable lifestyle in Windsor</a> (so will be immediately created once all the dependencies are satisfied).</p>
+<p>Instances of the mapping installer are automatically registered into the IoC container, and implement an <a href="/part-14-startable-facility/">IStartable lifestyle in Windsor</a> (so will be immediately created once all the dependencies are satisfied).</p>
 <pre>
 public class SomeMappingInstaller : AbstractViewModelMappingInstaller<br>
 {<br>

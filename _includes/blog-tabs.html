@@ -1,0 +1,4 @@
+<nav class="tabs" aria-label="Blog">
+  <a href="{{ site.baseurl }}/" {% if page.url != "/archive/" %}aria-current="page"{% endif %}>Latest</a>
+  <a href="{{ site.baseurl }}/archive/" {% if page.url == "/archive/" %}aria-current="page"{% endif %}>Archive</a>
+</nav>

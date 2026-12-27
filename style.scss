@@ -1,289 +1,95 @@
 ---
 ---
-
-//
-// IMPORTS
-//
-
-@import "reset";
-@import "variables";
-// Syntax highlighting @import is at the bottom of this file
-
-/**************/
-/* BASE RULES */
-/**************/
-
-html {
-  font-size: 100%;
-}
-
-body {
-	background: $white;
-  font: 18px/1.4 $helvetica;
-  color: $darkGray;
-}
-
-.container {
-  margin: 0 auto;
-  max-width: 1200px;
-  padding: 0 10px;
-  width: 100%;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: $helveticaNeue;
-  color: $darkerGray;
-  font-weight: bold;
-
-  line-height: 1.7;
-  margin: 1em 0 15px;
-  padding: 0;
-
-  @include mobile {
-    line-height: 1.4;
-  }
-}
-
-h1 {
-  font-size: 30px;
-  a {
-    color: inherit;
-  }
-}
-
-h2 {
-  font-size: 24px;
-}
-
-h3 {
-  font-size: 20px;
-}
-
-h4 {
-  font-size: 18px;
-  color: $gray;
-}
-
-p {
-  margin: 15px 0;
-}
-
-a {
-  color: $blue;
-  text-decoration: none;
-	cursor: pointer;
-  &:hover, &:active {
-    color: $blue;
-  }
-}
-
-ul, ol {
-  margin: 15px 0;
-  padding-left: 30px;
-}
-
-ul {
-  list-style-type: disc;
-}
-
-ol {
-  list-style-type: decimal;
-}
-
-ol ul, ul ol, ul ul, ol ol {
-  margin: 0;
-}
-
-ul ul, ol ul {
-  list-style-type: circle;
-}
-
-em, i {
-  font-style: italic;
-}
-
-strong, b {
-  font-weight: bold;
-}
-
-img {
-  max-width: 100%;
-}
-
-// Fixes images in popup boxes from Google Translate
-.gmnoprint img {
-  max-width: none;
-}
-
-.date {
-  font-style: italic;
-  color: $gray;
-}
-
-// Specify the color of the selection
-::-moz-selection {
-  color: $black;
-  background: $lightGray;
-}
-::selection {
-  color: $black;
-  background: $lightGray;
-}
-
-// Nicolas Gallagher's micro clearfix hack
-// http://nicolasgallagher.com/micro-clearfix-hack/
-.clearfix:before,
-.clearfix:after {
-    content: " ";
-    display: table;
-}
-
-.clearfix:after {
-    clear: both;
-}
-
-/*********************/
-/* LAYOUT / SECTIONS */
-/*********************/
-
-//
-// .masthead
-//
-
-.wrapper-masthead {
-  margin-bottom: 50px;
-}
-
-.masthead {
-  padding: 20px 0;
-  border-bottom: 1px solid $lightGray;
-
-  @include mobile {
-    text-align: center;
-  }
-}
-
-.site-avatar {
-  float: left;
-  width: 70px;
-  height: 70px;
-  margin-right: 15px;
-
-  @include mobile {
-    float: none;
-    display: block;
-    margin: 0 auto;
-  }
-
-  img {
-    border-radius: 5px;
-  }
-}
-
-.site-info {
-  float: left;
-
-  @include mobile {
-    float: none;
-    display: block;
-    margin: 0 auto;
-  }
-}
-
-.site-name {
-  margin: 0;
-  color: $darkGray;
-  cursor: pointer;
-  font-family: $helveticaNeue;
-  font-weight: 300;
-  font-size: 28px;
-  letter-spacing: 1px;
-}
-
-.site-description {
-  margin: -5px 0 0 0;
-  color: $gray;
-  font-size: 16px;
-
-  @include mobile {
-    margin: 3px 0;
-  }
-}
-
-nav {
-  float: right;
-  margin-top: 23px; // @TODO: Vertically middle align
-  font-family: $helveticaNeue;
-  font-size: 18px;
-
-  @include mobile {
-    float: none;
-    margin-top: 9px;
-    display: block;
-    font-size: 16px;
-  }
-
-  a {
-    margin-left: 20px;
-    color: $darkGray;
-    text-align: right;
-    font-weight: 300;
-    letter-spacing: 1px;
-
-    @include mobile {
-      margin: 0 10px;
-      color: $blue;
-    }
-  }
-}
-
-//
-// .main
-//
-
-.posts > .post {
-  padding-bottom: 2em;
-  border-bottom: 1px solid $lightGray;
-}
-
-.posts > .post:last-child {
-  padding-bottom: 1em;
-  border-bottom: none;
-}
-
-.post {
-  blockquote {
-    margin: 1.8em .8em;
-    border-left: 2px solid $gray;
-    padding: 0.1em 1em;
-    color: $gray;
-    font-size: 22px;
-    font-style: italic;
-  }
-
-  .comments {
-    margin-top: 10px;
-  }
-
-  .read-more {
-    text-transform: uppercase;
-    font-size: 15px;
-  }
-}
-
-.wrapper-footer {
-  margin-top: 50px;
-  border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
-  background-color: $lightGray;
-}
-
-footer {
-  padding: 20px 0;
-  text-align: center;
-}
-
-// Settled on moving the import of syntax highlighting to the bottom of the CSS
-// ... Otherwise it really bloats up the top of the CSS file and makes it difficult to find the start
 @import "highlights";
-@import "svg-icons";
+
+// Same tokens as the main site, so the two read as one.
+:root{--paper:#eef2f6;--surface:#fff;--ink:#141b34;--muted:#546079;--line:#d3dae6;--cobalt:#2b46d9;--grapefruit:#d63f55;--citron:#ffd43b;--ink-fixed:#141b34;
+--display:"Bricolage Grotesque",system-ui,sans-serif;--body:Figtree,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0f1428;--surface:#191f3a;--ink:#edf0fb;--muted:#a6aecb;--line:#2e365a;--cobalt:#93a5ff;--grapefruit:#ff8595;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#0f1428;--surface:#191f3a;--ink:#edf0fb;--muted:#a6aecb;--line:#2e365a;--cobalt:#93a5ff;--grapefruit:#ff8595;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+.top,main,.foot{max-width:1040px;margin:0 auto;padding-inline:20px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:18px}
+.brand{display:flex;align-items:center;gap:8px;font:800 1.2rem var(--display);color:var(--ink);text-decoration:none}
+.brand svg{width:28px;height:28px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:600}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--grapefruit);text-decoration-thickness:3px;text-underline-offset:6px}
+a{color:var(--cobalt)}
+:focus-visible{outline:3px solid var(--grapefruit);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:1.6em 0 .5em}
+h1{font-size:clamp(2.3rem,6vw,3.8rem);font-weight:800;letter-spacing:-.02em;margin-top:0}
+em{font-style:italic}
+.masthead{margin-block:40px 36px}
+.masthead em{font-style:normal;box-shadow:inset 0 -.28em 0 var(--citron)}
+.lede{font-size:1.2rem;color:var(--muted);max-width:56ch;margin:0}
+.meta{font:400 .8rem var(--mono);color:var(--muted);margin:0}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.card{position:relative;background:var(--surface);border-radius:14px;padding:22px;transition:transform .15s,box-shadow .15s}
+.card h2{font-size:1.4rem;margin:.4em 0}
+.card h2 a{color:var(--ink);text-decoration:none}
+.card h2 a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.card p:last-child{margin:0;color:var(--muted)}
+.card:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--citron)}
+.card.lead{grid-column:1/-1;background:var(--ink-fixed);color:#fff;padding:clamp(24px,5vw,48px)}
+.card.lead h2{font-size:clamp(2rem,4.5vw,3.1rem);max-width:20ch}
+.card.lead h2 a,.card.lead h2{color:#fff}
+.card.lead .meta{color:var(--citron)}
+.card.lead p:last-child{color:#c9d0ea;max-width:65ch}
+
+.button{display:inline-block;background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:600}
+.button.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.pager{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+
+.years{display:flex;flex-wrap:wrap;gap:8px}
+.years a{font:700 .85rem var(--mono);background:var(--surface);padding:5px 11px;border-radius:999px;text-decoration:none}
+.year h2{font-size:2rem}
+.year h2 small{font:400 .85rem var(--mono);color:var(--muted)}
+.rows{list-style:none;padding:0;margin:0}
+.rows li{display:grid;grid-template-columns:80px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rows time{font:400 .82rem/2 var(--mono);color:var(--muted)}
+
+.prose{max-width:720px;margin:32px auto 0}
+.prose header{border-bottom:5px solid var(--citron);padding-bottom:18px;margin-bottom:28px}
+.prose header h1{margin:.2em 0 0;font-size:clamp(2.1rem,5vw,3.2rem)}
+.entry{font-size:1.125rem;line-height:1.75;overflow-wrap:break-word}
+.entry h1,.entry h2{font-size:1.75rem}
+.entry h3{font-size:1.35rem}
+.entry img{max-width:100%;height:auto;border-radius:10px}
+.entry blockquote{margin:1.5em 0;padding:2px 22px;border-left:5px solid var(--grapefruit);color:var(--muted)}
+.entry table{display:block;overflow-x:auto;border-collapse:collapse}
+.entry th,.entry td{border:1px solid var(--line);padding:6px 12px;text-align:left}
+.entry iframe,.entry object,.entry embed{max-width:100%}
+.entry code{font:.86em var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.entry pre{background:var(--ink-fixed);color:#edf0fb;border-radius:12px;padding:18px;overflow-x:auto;font:.86rem/1.6 var(--mono)}
+.entry pre code{font:inherit;background:none;border:0;padding:0;color:inherit}
+// Old imported posts carry inline colours that vanish in dark mode.
+.entry pre [style],.entry span[style*="color"],.entry font{color:inherit!important;background:transparent!important}
+
+.nextprev{max-width:720px;margin:48px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.nextprev a{background:var(--surface);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);font-weight:600}
+.nextprev .next{grid-column:2;text-align:right}
+.nextprev small{display:block;font:400 .75rem var(--mono);color:var(--muted)}
+
+.foot{border-top:1px solid var(--line);padding-block:28px 40px;margin-top:64px;color:var(--muted)}
+.social a{margin-right:14px;white-space:nowrap}
+
+.progress{display:none}
+@supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){.progress{display:block;position:fixed;top:0;left:0;right:0;height:4px;background:var(--grapefruit);transform-origin:0 50%;animation:read linear;animation-timeline:scroll()}}}
+@keyframes read{from{transform:scaleX(0)}}
+@media (max-width:600px){.nextprev{grid-template-columns:1fr}.nextprev .next{grid-column:1}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+// Imported posts have a <br> and a newline on each code line, and stray <p> tags.
+.entry pre br{display:none}
+.entry pre p{margin:0}
+.theme{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;margin-block:-4px}
+.theme[hidden]{display:none}
+.theme:hover{box-shadow:0 0 0 2px var(--grapefruit)}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.tabs a{padding:8px 0;color:var(--muted);font-weight:600;text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs a[aria-current]{color:var(--ink);border-color:var(--cobalt)}
+.brand svg{transition:transform .5s ease}.brand:hover svg{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.brand svg{transition:none}.brand:hover svg{transform:none}}

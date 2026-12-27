@@ -24,8 +24,8 @@ tags:
 comments: []
 ---
 
-<p><img src="http://blog.bittercoder.com/images/ioc_tutorial_titles/10_setter_injection.png" alt="10_setter_injection.png" border="0" height="189" widthsrc="270"><br><br>
-So, lets have a look at setter injection - for this part I'll be refactoring the example in <a href="http://blog.bittercoder.com/PermaLink,guid,6ce3f22e-763e-445c-9b96-1ca8e6116c34.aspx"> part 9</a> ... so if you recall in the last part we had a class that could send messages (to the console at least) - and it had a hard-coded string being used for the format... we'll I think it would be nice to "plug in" different message formatting, if we needed to... so first thing to do is create a necessary abstraction for formatting a message - which I've called the <b>IMessageFormatter</b> interface:<br><br>
+<p><img src="/images/ioc_tutorial_titles/10_setter_injection.png" alt="10_setter_injection.png" border="0" height="189" widthsrc="270"><br><br>
+So, lets have a look at setter injection - for this part I'll be refactoring the example in  part 9 ... so if you recall in the last part we had a class that could send messages (to the console at least) - and it had a hard-coded string being used for the format... we'll I think it would be nice to "plug in" different message formatting, if we needed to... so first thing to do is create a necessary abstraction for formatting a message - which I've called the <b>IMessageFormatter</b> interface:<br><br>
 <br></p>
 <pre>
 public interface IMessageFormatter<br>
