@@ -26,15 +26,15 @@ comments: []
 <h2>Demonstrate all the things!</h2><br>
 As you might have noticed, I have been doing a bit of work on API's in the past couple of months - and one of the things that has evolved out of this work, is my approach to demonstrating an API to an audience of developers and non-developers alike, for example during meetings to discuss progress etc.
 <p>I have tried a few things, including cURL, Fiddler, Javascript (with CORS) etc. in the past - but have settled on the combination of google chrome + a chrome browser add-in called "Advanced REST client", available from the chrome store for free:</p>
-<p style="text-align: center;"><a href="https://chrome.google.com/webstore/detail/hgmloofddffdnphfgcellkdfbfbjeloo" target="_blank"><img class="size-full wp-image-83490130 aligncenter" style="border: 1px solid black;" title="AdvancedRestClient" src="http://blog.bittercoder.com/wp-content/uploads/2012/09/AdvancedRestClient1.png" alt="" width="182" height="151"></a></p>
+<p style="text-align: center;"><a href="https://chrome.google.com/webstore/detail/hgmloofddffdnphfgcellkdfbfbjeloo" target="_blank"><img class="size-full wp-image-83490130 aligncenter" style="border: 1px solid black;" title="AdvancedRestClient" src="/wp-content/uploads/2012/09/AdvancedRestClient1.png" alt="" width="182" height="151"></a></p>
 <h2>Quick Tour</h2>
 <p>It's a pretty basic tool (also why I like it..)</p>
 <p>The main interface is geared towards sending requests:</p>
-<p><a href="http://blog.bittercoder.com/wp-content/uploads/2012/09/Client.png"><img class="aligncenter size-full wp-image-83490141" title="Client" src="http://blog.bittercoder.com/wp-content/uploads/2012/09/Client.png" style="border: 1px solid black;margin-bottom: 5px;" alt=""></a></p>
+<p><a href="/wp-content/uploads/2012/09/Client.png"><img class="aligncenter size-full wp-image-83490141" title="Client" src="/wp-content/uploads/2012/09/Client.png" style="border: 1px solid black;margin-bottom: 5px;" alt=""></a></p>
 <p>And here we can see the list of previously saved request (this will include the raw request body, headers etc.)</p>
-<p><a href="http://blog.bittercoder.com/wp-content/uploads/2012/09/SavedRequests.png"><img src="http://blog.bittercoder.com/wp-content/uploads/2012/09/SavedRequests-1024x302.png" alt="" title="SavedRequests" class="aligncenter size-large wp-image-83490143" style="border: 1px solid black;margin-bottom: 5px;"></a></p>
+<p><a href="/wp-content/uploads/2012/09/SavedRequests.png"><img src="/wp-content/uploads/2012/09/SavedRequests-1024x302.png" alt="" title="SavedRequests" class="aligncenter size-large wp-image-83490143" style="border: 1px solid black;margin-bottom: 5px;"></a></p>
 <p>And here an example of a POST request, with a JSON body:</p>
-<p><a href="http://blog.bittercoder.com/wp-content/uploads/2012/09/PostRequest.png"><img src="http://blog.bittercoder.com/wp-content/uploads/2012/09/PostRequest-1024x482.png" alt="" title="PostRequest" class="aligncenter size-large wp-image-83490144" style="border: 1px solid black;margin-bottom: 5px;"></a></p>
+<p><a href="/wp-content/uploads/2012/09/PostRequest.png"><img src="/wp-content/uploads/2012/09/PostRequest-1024x482.png" alt="" title="PostRequest" class="aligncenter size-large wp-image-83490144" style="border: 1px solid black;margin-bottom: 5px;"></a></p>
 <p>So to recap, advantages this tool has over some of the alternatives I have tried:</p>
 <ul>
 <li>Simple</li>
@@ -109,7 +109,7 @@ This is a death move when demonstrating API's, but often not an issue when writi
 This is another common issue - normally because you have too much data in your sample set, or don't have features in your UI to navigate directly to an item by ID or Name.
 <p>There are a couple of ways to make this easier - either make it really easy to locate an entity by some kind of unique ID also present in your resource representations (In a thick client App I normally like to do this via a bespoke "go to' dialog, activated via CTRL+G).</p>
 <p>Or (my preferred approach for a web app) include an "Edit" absolute URI as a link associated with your API resource, which can be used to navigate to the equivalent UI screen in your application - as an added bonus, the Advanced REST client will "linkify" these hyperlinks in your response - so you can just right-click, open in new window, and be taken directly to the equivalent item in the UI, making your demo very seamless.</p>
-<p><a href="http://blog.bittercoder.com/wp-content/uploads/2012/09/EditLink.png"><img class="aligncenter size-full wp-image-83490137" style="border: 1px solid black;" title="EditLink" src="http://blog.bittercoder.com/wp-content/uploads/2012/09/EditLink.png" alt=""></a></p>
+<p><a href="/wp-content/uploads/2012/09/EditLink.png"><img class="aligncenter size-full wp-image-83490137" style="border: 1px solid black;" title="EditLink" src="/wp-content/uploads/2012/09/EditLink.png" alt=""></a></p>
 <h3>General Tips</h3><br>
 Demonstrating from a data set that you can revert back to is also important, especially if you want to create a screen cast, where multiple takes may be required.&nbsp; Any demo you do should be easily repeatable.
 <p>Also, for each request where you are making a request with a body or complex URI (i.e. maybe containing a search query) then use CTRL+S to save your request as well, this can be helpful in cases where you are having trouble during your Demo and need to get a known good response (requests are also saved in history, but this is limited to last 60 or so requests by default).</p>

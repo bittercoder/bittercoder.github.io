@@ -41,7 +41,7 @@ Regional settings and dates are a prime example - for instance&nbsp;you get a <s
 <p>However whenever you use this control you end up resorting to code&nbsp;along the lines of:</p>
 <pre>SPRegionalSettings regionalSettings = SPContext.Current.Web.CurrentUser.RegionalSettings ?? SPContext.Current.Web.RegionalSettings; myDatePickerControl.LocaleId = (int)regionalSettings.LocaleId;</pre><br>
 Or extending your control yourself to do the same... why on earth&nbsp;would I not want the control to default to the current regional&nbsp;settings?
-<p>Again the lack of convention rears it's ugly head when working with&nbsp;SharePoint's SPGridView - if it's going to a render a date, why&nbsp;doesn't it render it with the current user's Locale in mind (which&nbsp;I've talked about in this &nbsp;<a href="http://wiki.bittercoder.com/DatesNotWorkingWithDSTInSPGridView.ashx">hack</a> last year) - shouldn't these controls be taking that&nbsp;burden of responsibility away from me?</p>
+<p>Again the lack of convention rears it's ugly head when working with&nbsp;SharePoint's SPGridView - if it's going to a render a date, why&nbsp;doesn't it render it with the current user's Locale in mind (which&nbsp;I've talked about in this &nbsp;hack last year) - shouldn't these controls be taking that&nbsp;burden of responsibility away from me?</p>
 <h3>Useless Extensions Points</h3><br>
 When something is extensible in SharePoint, then&nbsp;generally:
 <ol>

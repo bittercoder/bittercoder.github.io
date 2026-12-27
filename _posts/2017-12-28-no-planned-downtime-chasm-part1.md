@@ -65,4 +65,4 @@ Something that might take a couple of days of planning and execution is now a we
 
 You can easily loose person-weeks of time just discussing the problem in meetings and devising a strategy before you have even begun to execute on it.
 
-In the [next part](http://blog.bittercoder.com/no-planned-downtime-chasm-part2/) we will talk about the impact no down time has on moving hosting or breaking up a solutions architecture.
+In the [next part](/no-planned-downtime-chasm-part2/) we will talk about the impact no down time has on moving hosting or breaking up a solutions architecture.

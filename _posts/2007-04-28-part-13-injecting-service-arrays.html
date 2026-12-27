@@ -24,10 +24,10 @@ tags:
 comments: []
 ---
 
-<p><img src="http://blog.bittercoder.com/images/ioc_tutorial_titles/13_injecting_service_arrays.png" alt="13_injecting_service_arrays.png" border="0" height="189" width="270"><br><br>
-So this time we're going to look at injecting service arrays ... if you haven't read <a href="http://blog.bittercoder.com/PermaLink,guid,4863e460-2985-475c-9266-80b4895e80de.aspx"> part 12</a>, it might pay to have a look at that first - this part follows on from the examples presented there.<br><br>
+<p><img src="/images/ioc_tutorial_titles/13_injecting_service_arrays.png" alt="13_injecting_service_arrays.png" border="0" height="189" width="270"><br><br>
+So this time we're going to look at injecting service arrays ... if you haven't read  part 12, it might pay to have a look at that first - this part follows on from the examples presented there.<br><br>
 <br><br>
-So this should be reasonably quick, we're just going to rework the <a href="http://blog.bittercoder.com/PermaLink,guid,4863e460-2985-475c-9266-80b4895e80de.aspx"> Part 12</a> solution so we don't need decorators... why would we do this, well in this case I feel that rewiring decorators (ie. changing orders, or disabling one of the decorators temporarily) isn't completely intuitive, especially when you have a long chain, it's easy to make mistakes.<br><br>
+So this should be reasonably quick, we're just going to rework the  Part 12 solution so we don't need decorators... why would we do this, well in this case I feel that rewiring decorators (ie. changing orders, or disabling one of the decorators temporarily) isn't completely intuitive, especially when you have a long chain, it's easy to make mistakes.<br><br>
 <br><br>
 So what's the plan, well first off let's implement an abstract class for our calculators:<br><br>
 <br></p>
@@ -139,7 +139,7 @@ public class DefaultCostCalculator : ICostCalculator<br>
     }<br>
 }<br>
 </p></pre><br><br>
-Notice it takes an <b>array</b> of <b>AbstractCalculator</b>'s as a constructor dependency... just like we did for <a href="http://blog.bittercoder.com/PermaLink,guid,3233bd70-4885-4292-8aac-c94bf9910401.aspx"> configuration parameters</a> in the early parts of this container tutorial series, we can actually pass arrays of <span stylesrc="text-decoration: underline">dependencies</span> to a component as well, so last of all let's see the container configuration:<br><br>
+Notice it takes an <b>array</b> of <b>AbstractCalculator</b>'s as a constructor dependency... just like we did for  configuration parameters in the early parts of this container tutorial series, we can actually pass arrays of <span stylesrc="text-decoration: underline">dependencies</span> to a component as well, so last of all let's see the container configuration:<br><br>
 <br>
 <pre>
 <configuration>

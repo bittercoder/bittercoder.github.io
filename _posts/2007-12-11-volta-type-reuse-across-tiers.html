@@ -22,11 +22,11 @@ tags:
 comments: []
 ---
 
-<p>So my last post was a quick look at&nbsp;<a href="http://blog.bittercoder.com/PermaLink,guid,5c3b516d-d02d-4708-9be5-efc44e853c0d.aspx">Volta &amp; WinForms</a> (if you wonder why I was using WinForms&nbsp;rather then web, I just figured it'd be a good place to start,&nbsp;without the complications of what can/can not be translated to&nbsp;javascript) - I haven't really been keeping track of what other&nbsp;people are doing with Volta, but there have been a couple of posts&nbsp;from Microsoft bloggers, including Wes Dyer (on &nbsp;<a href="http://blogs.msdn.com/dragoman/archive/2007/12/07/tier-split-refactoring-winforms-applications-with-volta.aspx">tier splitting a web application</a>) and Drargos Manolescu (on&nbsp;<a href="http://blogs.msdn.com/dragoman/archive/2007/12/07/tier-split-refactoring-winforms-applications-with-volta.aspx">tier splitting a winforms application</a>) - hopefully some of the<br>
+<p>So my last post was a quick look at&nbsp;Volta &amp; WinForms (if you wonder why I was using WinForms&nbsp;rather then web, I just figured it'd be a good place to start,&nbsp;without the complications of what can/can not be translated to&nbsp;javascript) - I haven't really been keeping track of what other&nbsp;people are doing with Volta, but there have been a couple of posts&nbsp;from Microsoft bloggers, including Wes Dyer (on &nbsp;<a href="http://blogs.msdn.com/dragoman/archive/2007/12/07/tier-split-refactoring-winforms-applications-with-volta.aspx">tier splitting a web application</a>) and Drargos Manolescu (on&nbsp;<a href="http://blogs.msdn.com/dragoman/archive/2007/12/07/tier-split-refactoring-winforms-applications-with-volta.aspx">tier splitting a winforms application</a>) - hopefully some of the<br>
 other members on the Volta team will pick up the gauntlet and start&nbsp;blogging shortly too.</p>
 <p>This post is going to be very short (if you ignore the code&nbsp;snippets) - we've already seen how classes can be split into two,&nbsp;one being the client proxy the other the service implementation -&nbsp;but what happens if a class is used in the client and server but&nbsp;isn't fixed/pinned to run on a specific Tier via the RunAt&nbsp;attribute... that's the focus of this post.</p>
-<p>So, in this example - I'm going to add a helper class to my&nbsp;previous example from the last <a href="http://blog.bittercoder.com/PermaLink,guid,5c3b516d-d02d-4708-9be5-efc44e853c0d.aspx"><br>
-post</a> - which just formats some text all "pretty" like:</p>
+<p>So, in this example - I'm going to add a helper class to my&nbsp;previous example from the last <br>
+post - which just formats some text all "pretty" like:</p>
 <pre>
 public class HelperClass<br>
 {<br>
@@ -69,13 +69,13 @@ public partial class Form1 : Form<br>
 }<br>
 </p></pre>
 <p>So this is how the app looks now...</p>
-<p><img src="http://blog.bittercoder.com/images/6_welcome_local_winforms.png" alt=""></p>
+<p><img src="/images/6_welcome_local_winforms.png" alt=""></p>
 <p>Compile and run - everything works as expected, now looking at the&nbsp;generated client and server assemblies we see both contain... the&nbsp;same class - yep that's right it just duplicates the class in both&nbsp;the client and server tiers, without changing it at all.</p>
 <p>Now for windows forms this doesn't appear as all that much of a&nbsp;miracle (it's still nice, we wouldn't want helper classes being&nbsp;turned into implicit services just because they're used across&nbsp;tiers)... but for web or other target platforms (such as embedded<br>
 devices) this is where the elegance begins to kick in, not only are&nbsp;you able to declaratively specify where code is executing, but if&nbsp;you don't specify/fix (I wonder what the correct terminology is&nbsp;here?) a type to a specific tier you get the best of both worlds&nbsp;i.e. code that's native assemblies on the origin/server side and&nbsp;javascript implementations on the client side.</p>
 <p>So to demonstrate the web equivalent I whipped up the following&nbsp;example - I was trying to think of something interesting that would&nbsp;be useful to do client and server-side - and thought, perhaps I&nbsp;would use Andrew's <a href="http://andrewpeters.net/inflectornet/">Inflector.Net</a> - sadly&nbsp;there are a few issues with that, namely Regex isn't supported out&nbsp;of the box in Volta (which is a real shame, this is something I&nbsp;would've have expected to have been in the preview - regex being&nbsp;such a swiss army knife, especially for scripting) - so instead I&nbsp;picked something a little simpler - the Ordinalize functionality&nbsp;from Inflector, and just stripped out the other unrequired methods&nbsp;which would give us grief.</p>
 <p>So the example is pretty simple, we have a web page that looks like&nbsp;this:</p>
-<p><img src="http://blog.bittercoder.com/images/3_ordinalizer.png" alt=""></p>
+<p><img src="/images/3_ordinalizer.png" alt=""></p>
 <p>You enter a number, it get's ordinalized, either via a remote call&nbsp;or a client-side call... so let's take a quick look at the code,&nbsp;first we have the ordinalize method:</p>
 <pre>
 public static class Inflector<br>
@@ -153,13 +153,13 @@ public partial class VoltaPage1 : Page<br>
 <p>Well if you open up reflector and look at either the client or the&nbsp;server assembly - you will still see the same Inflector class i.e.&nbsp;just like the previous winforms example it just copies it to both&nbsp;tiers - and that's it... no magic at this point, because the&nbsp;process of transforming the class to javascript doesn't occur&nbsp;untill runtime.&nbsp; Though obviously it does need to copy it&nbsp;because the client and service layer are entirely&nbsp;independent.</p>
 <p>I could stop there - but I'm sure many people are curious as to&nbsp;just what the javascript looks like :)</p>
 <p>So just to round this post out - we'll take a brief look at the&nbsp;generated javascript - so if you use a tool like firebug while&nbsp;loading a page developed with volta you will see <strong>alot</strong> of&nbsp;activity going on as individual types are loaded one by one from&nbsp;the server, like so...</p>
-<p><img src="http://blog.bittercoder.com/images/4_loading_assemblies_js.PNG" alt=""></p>
+<p><img src="/images/4_loading_assemblies_js.PNG" alt=""></p>
 <p>There are pages and pages of these calls... though there are plans&nbsp;to reduce the number of round trips in the future (obviously a&nbsp;round trip per type is a pretty bad idea in a complex app) but you&nbsp;need to keep your eye on the prize... Volta is not competing with&nbsp;meticulously hand crafted MVC web-based solutions with little&nbsp;sprinkles of Ajax here and there... the benefits would come from&nbsp;employing it where the complexity and drudgery of client side<br>
 scripting is overwhelming and large amounts of asynchronous&nbsp;messages are being exchanged between client and server... at least&nbsp;that's where I see a sweet spot... obviously there are plenty of&nbsp;other side-effects as well (ubiquitous refactoring springs to&nbsp;mind).</p>
 <p>Now if you scroll down past all the standard (BCL) and volta&nbsp;related types you eventually find... no mention of the Inflector&nbsp;type.</p>
 <p>No magic here though - just type a value into the textbox and click&nbsp;Ordinalize Local - and flick back to Firebug's console... and you&nbsp;will see a request being made for the Inflector type - types are&nbsp;lazy loaded - makes a lot of sense, when you might have types only&nbsp;required by a single UI element on the screen that the user never&nbsp;touches.</p>
 <p>So here's the request for the inflector type:</p>
-<p><img src="http://blog.bittercoder.com/images/5_inflector_js_request.PNG" alt=""></p>
+<p><img src="/images/5_inflector_js_request.PNG" alt=""></p>
 <p>Notice the two query string parameters a (assembly) and t (type)&nbsp;... and now if we were to flick over to the response tab, we would&nbsp;see the javascript produced for that type (see below)</p>
 <p>Notice it adds this type to the list of types in the assembly,&nbsp;maintaining the same symantecs between javascript and the .net&nbsp;framework - obviously the javascript is a little scary, especially&nbsp;considering all the existing variable names have been lost - but&nbsp;for all that it's quite readable:</p>
 <pre>
@@ -285,7 +285,7 @@ var CurrentAssembly = Assemblies["VoltaWeb.Client, Version=1.0.0.0, Culture=neut
 })();<br>
 </p></pre>
 <p>Now the above output was generated because I had enabled "verbose&nbsp;javascript output" - by default this isn't on, but can be enabled&nbsp;via a check box on the Volta tab, in the properties for the Volta&nbsp;project:</p>
-<p><img src="http://blog.bittercoder.com/images/7_volta_tab_options.PNG" alt="" height="77" border="1"></p>
+<p><img src="/images/7_volta_tab_options.PNG" alt="" height="77" border="1"></p>
 <p>For those people who care about their javascript being compacted,&nbsp;this is what the non-verbose equivalent looked like, which has no&nbsp;comments or unnecessary whitespace - though with all the qualified&nbsp;type name strings sprinkled everywhere I think the javascript's&nbsp;always going to be a little weighty, and I do wonder if perhaps&nbsp;they couldn't eliminate the need for a lot of them in the&nbsp;non-verbose javascript via some variables being introduced at the&nbsp;top - just look how many times the "System.String" literal is&nbsp;sprinkled around in this small class.</p>
 <pre>
 var CurrentAssembly = Assemblies["VoltaPrelude, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"];CurrentAssembly.TypeDefs["Microsoft.LiveLabs.Volta.JavaScript.Global"] = (function(){

@@ -21,7 +21,7 @@ tags: []
 comments: []
 ---
 
-<p><a href="http://www.enterprisetester.com"><img src="http://blog.bittercoder.com/wp-content/uploads/2012/08/et_logo_small.png" alt="" title="et_logo_small" class="alignnone size-full wp-image-83489837"></a></p>
+<p><a href="http://www.enterprisetester.com"><img src="/wp-content/uploads/2012/08/et_logo_small.png" alt="" title="et_logo_small" class="alignnone size-full wp-image-83489837"></a></p>
 <p><br></p>
 <p>For the past 2+ years, a great deal of my energy has been spent on an application called <a href="http://www.enterprisetester.com">Enterprise Tester</a>.</p>
 <p>Enterprise Tester is a Quality Management tool developed by <a href="http://www.catchsoftware.com">Catch Software</a> here in Auckland, New Zealand - but used around the world from small to very large QA teams.  </p>
@@ -87,11 +87,11 @@ comments: []
 <p>This should be familiar to anyone working with MEF Today where you can use ImportMany to achieve something similar - the only difference in this case is that our implementation allows for control over if a module can be loaded (so we can store enabled/disabled state permanently for each module across application restarts, or prevent a module from loading if some requirement is not met i.e. Licensing).</p>
 <p>So here we can see a list of all the plugins which are currently loaded - at the plugin level we manage both dependencies between plugins (so for example we have an Automated testing plugin, that then provides the framework for automated test tool adapter plugins to load, such as Selenium, XUnit etc.) and Licensing concerns (so not loading plugins, if a valid license for that plugin does not exist or has expired).</p>
 <p><br></p>
-<p><a href="http://blog.bittercoder.com/wp-content/uploads/2012/08/Plugins.png"><img src="http://blog.bittercoder.com/wp-content/uploads/2012/08/Plugins.png" alt="" title="Plugins" class="alignnone size-full wp-image-83489828"></a></p>
+<p><a href="/wp-content/uploads/2012/08/Plugins.png"><img src="/wp-content/uploads/2012/08/Plugins.png" alt="" title="Plugins" class="alignnone size-full wp-image-83489828"></a></p>
 <p><br></p>
 <p>And you can also manage which individual modules are enabled/disabled - which is useful if you want to soft-launch new features in the product, or provide a mechanism for Administrators to remove functionality from within the application.</p>
 <p><br></p>
-<p><a href="http://blog.bittercoder.com/wp-content/uploads/2012/08/Modules.png"><img src="http://blog.bittercoder.com/wp-content/uploads/2012/08/Modules.png" alt="" title="Modules" class="alignnone size-full wp-image-83489829"></a></p>
+<p><a href="/wp-content/uploads/2012/08/Modules.png"><img src="/wp-content/uploads/2012/08/Modules.png" alt="" title="Modules" class="alignnone size-full wp-image-83489829"></a></p>
 <p><br></p>
 <h2>Storage</h2>
 <p>The application is fairly traditional with data storage being to Sql Server, MySql, PostgreSql or Oracle - the application uses an ORM - Castle Active Record (NHibernate) - to handle persistence of data to the database.</p>
